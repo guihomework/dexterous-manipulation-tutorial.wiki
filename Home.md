@@ -1,6 +1,6 @@
 # Overview
 
-This repository contains material for several tutorials dealing with dexterous manipulation planning based on [MoveIt!](http://moveit.ros.org/) and applied to the [Shadow Dexterous hand](http://www.shadowrobot.com)
+This repository contains material for several tutorials dealing with dexterous manipulation planning based on [ ![moveitlogo](http://moveit.ros.org/wordpress/wp-content/uploads/2014/01/moveit-title-small.png)](http://moveit.ros.org/) and applied to the [ Shadow Robot Hand ![shadowlogo](http://www.shadowrobot.com/wp-content/uploads/copy-Shadow-Logo.png)](http://www.shadowrobot.com)
 
 # Content
 ## Packages
