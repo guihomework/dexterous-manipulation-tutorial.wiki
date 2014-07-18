@@ -1,5 +1,19 @@
 # Tutorial 1 : Preparing a dexterous planning environment
-## Setting the environment for the shadow hand
+
+## Pre-request
+
+This tutorial suppose you have ROS Hydro + MoveIt! + Shadow Robot packages installed.
+
+## Introduction
+ This tutorial shows how to setup a planning environment for a multi-fingered hand or an advanced gripper. Since fingers are mini-serial manipulator, MoveIt! can be used to plan their movements. Specific settings are needed to generate a MoveIt! config for such complex robots and will be detailed.
+
+The tutorial is decomposed in two parts:
+
+* [Part 1](#part1) handles the configuration generation using the MoveIt! wizard
+
+* [Part 2](#part2) handles the creation of a special IK plugin to solve kinematics for coupled joints of the Shadow Hand
+ 
+## <a name="part1"></a> Part 1 : Setting the environment for the shadow hand
 ### Understanding the robot description (URDF) 
   * modular structure
   * tip frame
@@ -48,14 +62,26 @@
 1. Sourcing the MoveIt! config
     * In your workspace root
 `source devel/setup.bash`
-2. MoveIt! demo
+2. Starting MoveIt! demo
     * Launch the MoveIt! demo for the Shadow Hand
     `roslaunch sr_moveit_hand_config demo.launch`
-    * RVIZ should launch and you should get a similar view, otherwise change the display/plugin settings to get this view
+    * RVIZ should launch and you should get a similar view
     ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_demo1.png) 
+    * otherwise change the display/plugin settings to get this view
+     - In the Planning Request panel, change planning group to **first_finger**
+     - Activate the **Interact** tool of RVIZ to see the marker at the fingertip. If the tool is not there, add it using the **+** button
+3. Planning a movement of the first finger    
+    * In The Planning Request panel, activate the **Query Start State**
+    * Using the mouse, try move the marker at the tip. **THE FINGER DOES NOT FOLLOW !**
+    * The generic KDL IK solves 6D IK by default but the fingers only have 3DOF. A not well advertized option permits to handle **position only IK** (3D IK) by adding an option in _config/kinematics.yaml_
+`position_only_ik: True`
+    * This option does not solve the coupling issues in the last two finger joints
+   
+A solution is to write our own IK for the fingers.
 
+This is done in the second part of the tutorial
 
-## Writing an IK plugin for MoveIt
+## <a name="part2"></a>  Writing an IK plugin for MoveIt
 ### Why not use KDL generic IK
  * mechanic reason : coupled-joints
  * historic reason : 3D IK did not exist before, now available
