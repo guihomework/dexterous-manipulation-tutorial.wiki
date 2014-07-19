@@ -40,7 +40,7 @@ The tutorial is decomposed in two parts:
     
 2. Launch MoveIt! setup assistant
     ```bash
-     roslaunch moveit_setup_assistant setup_assistant.launch 
+roslaunch moveit_setup_assistant setup_assistant.launch 
     ```
 3. Load the URDF file of the shadow motor hand 
     * The file can be found in
