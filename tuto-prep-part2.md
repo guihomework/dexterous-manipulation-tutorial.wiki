@@ -412,8 +412,78 @@ SUMMARY
 ```
 Sometimes the lf fails to solve some positions. 
 
+#### Advertize the plugin
+1. Plugin description file 
+    * The file `hand_ik_coupling_plugin.xml` describes the plugin
+    ```xml
+<library path="lib/libhand_ik_coupling_plugin">
+  <class name="hand_ik_coupling_plugin/HandIKCouplingPlugin" type="hand_kinematics::HandIKCouplingPlugin" base_class_type="kinematics::KinematicsBase">
+    <description>
+      Computation of forward and inverse kinematics for the fingers of the Shadow Hand, including coupling.
+    </description>
+  </class>
+</library>
+    ```
+2. Export the plugin
+    * In `package.xml` the description file is exported
+    ```xml
+<export>
+          <moveit_core plugin="${prefix}/hand_ik_coupling_plugin.xml" />
+  </export>
+    ```
+3. Check that the plugin is seen by ROS as a plugin
+    * source the new environment
+    ```bash
+source devel/setup.bash
+    ```
+    * launch 
+    ```bash
+rospack plugins --attrib=plugin moveit_core
+    ```
+    You should see your new plugin in the list
+
 ### Integration
 
-1. Edit the kinematics.yaml file
-2. Relaunch the wizard to update
-3. Test with demo mode
+To integrate the newly created plugin into MoveIt! two techniques are possible
+
+1. Edit the files manually
+    * Edit the `kinematics.yaml` file in `sr_moveit_hand_config` and change
+    ```yaml
+    first_finger:
+      kinematics_solver: hand_kinematics/HandKinematicsPlugin
+    ```
+    by
+    ```yaml
+    first_finger:
+      kinematics_solver: hand_ik_coupling_plugin/HandIKCouplingPlugin
+    ```
+2. Relaunch the wizard to update the kinematics settings
+    * Relaunch the wizard
+    ```bash
+    roslaunch sr_moveit_hand_config setup_assistant.launch
+    ```
+    * In planning groups, double click on first_finger and select the newly added plugin
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_assistant7a.png) 
+
+#### Test with demo mode
+
+1. Starting MoveIt! demo
+    * Launch the MoveIt! demo for the Shadow Hand
+    ```
+    roslaunch sr_moveit_hand_config demo.launch
+    ```
+2. Moving the first finger with the new IK
+    * In the Planning Request panel, activate the **Query Start State**
+    * Using the mouse, try move the marker at the tip using the arrows first (we are in a singular position)
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_demo3.png) 
+    * The plugin we created now **solves the IK**.
+3. Prepare a Goal state
+    * In the Planning Request panel, activate the **Query Goal State**
+    * Using the mouse, try move the marker at the tip using the arrows first (we are in a singular position)
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_demo4.png) 
+    * Re-activate both **Start** and **Goal** states
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_demo5.png) 
+4. Planning a movement    
+    * In the Motion Planning panel, planning tab click on **Plan** 
+    * You get a solution in a few seconds.
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_demo6.png) 
