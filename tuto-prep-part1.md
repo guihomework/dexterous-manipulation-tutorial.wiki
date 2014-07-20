@@ -90,6 +90,7 @@ roslaunch moveit_setup_assistant setup_assistant.launch
 3. Planning a movement of the first finger    
     * In The Planning Request panel, activate the **Query Start State**
     * Using the mouse, try move the marker at the tip. **THE FINGER DOES NOT FOLLOW !**
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_demo2.png) 
     * The generic KDL IK solves 6D IK by default but the fingers only have 3DOF. A not well advertized option permits to handle **position only IK** (3D IK) by adding an option in _config/kinematics.yaml_
 `position_only_ik: True`
     * This option does not solve the coupling issues in the last two finger joints
