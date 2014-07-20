@@ -7,13 +7,7 @@ This tutorial suppose you have ROS Hydro + MoveIt! + Shadow Robot packages insta
 ## Introduction
  This tutorial shows how to setup a planning environment for a multi-fingered hand or an advanced gripper. Since fingers are mini-serial manipulator, MoveIt! can be used to plan their movements. Specific settings are needed to generate a MoveIt! config for such complex robots and will be detailed.
 
-The tutorial is decomposed in two parts:
-
-* [Part 1](#part1) handles the configuration generation using the MoveIt! wizard
-
-* [Part 2](#part2) handles the creation of a special IK plugin to solve kinematics for coupled joints of the Shadow Hand
- 
-## <a name="part1"></a> Part 1 : Setting the environment for the shadow hand
+## Part 1 : Setting the environment for the shadow hand
 ### Understanding the robot description (URDF) 
   * The Shadow robot hand exist in various versions.
    - Motor or Muscle driven
@@ -105,35 +99,4 @@ A solution is to write our own IK for the fingers.
 This is done in the second part of the tutorial
 
 ***
-
-## <a name="part2"></a>  Part 2 : Writing an IK plugin for MoveIt
-### Why not use KDL generic IK solvers ?
- * mechanic reason : KDL can solve serial chains but does not handle coupled joints. They are processed as single joint and some IK solutions are then not possible on the real robot.
- * historic reason : Even in the case of non-coupled joints, 3D IK was not accessible when the first arm_navigation config was generated for the Shadow Hand. An option to set KDL to solve position-only IK (3D IK) is now available. For historic reason, even for the thumb without coupled joints, one still uses a specific solver for 3D IK.
-
-### Concept
- * The idea is to write a specific IK solver that handles 3D IK and coupled-joints
- * The solver will be accessible through services
- * The solver will be wrapped in a Kinematics Plugin. The original tutorial to create and integrate custom kinematics as plugins in MoveIt! can be found [here](http://moveit.ros.org/wiki/Kinematics/Custom_Plugin). A more detailed version will be shown here.
-
-### Preparation
-Because the currently used solver (sr_hand_kinematics) has a more complex API, a simpler solver will be integrated into a plugin.
-
-1. Simplified IK with coupling
-
-2. Base Kinematic Template
-
-### Development
-
-1. fill in the Kinematics Base template
-
-### Testing
-
-2. Query with command lines
-3. Write a test 
-
-### Integration
-
-1. Edit the kinematics.yaml file
-2. Relaunch the wizard to update
-3. Test with demo mode
+Next see [Part 2](tuto-prep-part2) to handle the creation of a special IK plugin to solve kinematics for coupled joints of the Shadow Hand.
