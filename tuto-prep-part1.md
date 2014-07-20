@@ -99,4 +99,4 @@ A solution is to write our own IK for the fingers.
 This is done in the second part of the tutorial
 
 ***
-Next see [Part 2](tuto-prep-part2) to handle the creation of a special IK plugin to solve kinematics for coupled joints of the Shadow Hand.
+Next see [[Part 2|tuto-prep-part2]] to handle the creation of a special IK plugin to solve kinematics for coupled joints of the Shadow Hand.
