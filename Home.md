@@ -4,7 +4,7 @@ This repository contains material for several tutorials dealing with dexterous m
 
 # Content
 ## Packages
-* simple_hand_kinematics
+* hand_ik_coupling_plugin
 * kinematics_tools
 ## Tutorials
 
