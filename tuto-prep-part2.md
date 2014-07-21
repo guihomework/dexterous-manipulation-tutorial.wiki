@@ -22,7 +22,7 @@ The currently used solver (sr_hand_kinematics) is complex as it handles both ser
    * Utilities functions are in hand_ik_utils.cpp to provide
     - KDL chain access 
     - Coupling functions to maintain or update the coupling
-   * KDL library extension is available in `kdl_coupling`
+   * KDL library extension is available in `kdl_coupling_extension` 
 
 2. Base Kinematic Template
     * MoveIt! provides a kinematic plugin base class with virtual and pure virtual methods.
