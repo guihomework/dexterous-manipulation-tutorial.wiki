@@ -5,7 +5,7 @@ This repository contains material for several tutorials dealing with dexterous m
 # Content
 ## Packages
 * hand_ik_coupling_plugin : A simplified IK solver for coupled joints written as a plugin
-* kdl_coupling : A library to handle coupling in IK, used by hand_ik_coupling_plugin
+* kdl_coupling_extension : A library to handle coupling in IK, used by hand_ik_coupling_plugin
 * kinematics_tools : A tool to publish interactive markers to control multi fingers planning state
 
 ## Tutorials
