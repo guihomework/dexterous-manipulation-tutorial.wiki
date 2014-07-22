@@ -13,7 +13,9 @@ This tutorial suppose you have ROS Hydro + MoveIt! + Shadow Robot packages insta
    - Motor or Muscle driven
    - Equipped with standard, biotac or ellipsoid fingertips
    - With 1 to 5 fingers
-   - Left or right handed 
+   - Left or right handed
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/shadow_hand_variations.png)
+   
   * To keep the description modular, the URDF files are generated through XACRO, an XML macro language.
    - Each element of the hand is in a different xacro file
    - Parameters are used in the xacro macros to set the various possibility
@@ -52,7 +54,7 @@ roslaunch moveit_setup_assistant setup_assistant.launch
     ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_assistant4.png) 
 5. Virtual Joints
     * Create one virtual joint for the base
-    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_assistant5.png) 
+ ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_assistant5.png) 
 6. Planning groups 
     * Create a planning group for the whole hand (including all the fingers) with standard IK using the joint method
     ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_assistant6.png) 
