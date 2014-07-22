@@ -351,6 +351,38 @@ The loop basically waits for events/messages
 ```
 
 ### Test in demo mode
+1. Compile the multifinger_planning_marker
+    * In your workspace, do catkin_make
+2. Starting MoveIt! demo
+    * Launch the MoveIt! demo for the Shadow Hand
+    ```
+roslaunch sr_moveit_hand_config demo.launch
+    ```
+3. Run the multifinger_planning_marker
+    ```
+rosrun multifinger_planning_marker multifinger_planning_marker
+    ```
+4. Add an interactive marker
+    * Use the "add" button to add interactive marker plugin to RVIZ
+    * Enable it and set its topic to `interactive_finger_control/update`
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test1.png)
+    * You should see a new marker at the fftip.
+5. Select the `first_finger_thumb group`, or the `shadow_hand` group to get both fftip and thtip effectors active
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test2.png)
+6. Activate the multifinger marker
+    * At the back of the palm, left click on the marker and activate the marker
+
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test3.png)
+7. Set the goal and start states
+    * In the Planning Request panel, activate the **Query Start State** 
+    * Move the 3-DOF marker (multifinger marker) to a position at mid-range between first finger and thumb. Note the update will occur on mouse release only.
+    * Only a small workspace is accessible to both fingertips separated by 20mm as set in our server.
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test4.png)
+    * Do the same for the start state at a slightly different pose and reactivate both states to see the planning request
+
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test6.png)
+7. Plan the motion
+    You should see a nice combined movement between start and goal states. if the movement is small, the separation between the fingers might even be close to a constant value, however nothing ensures that in joint-space planning.
 
 ## Finger motion planning
 ### Perform actions with fingers or single finger
