@@ -8,6 +8,24 @@ This repository contains material for several tutorials dealing with dexterous m
 * kdl_coupling_extension : A library to handle coupling in IK, used by hand_ik_coupling_plugin
 * kinematics_tools : A tool to publish interactive markers to control multi fingers planning state
 
+## Download and compile the tutorial packages
+
+1. Go into your catkin workspace, if you don't have one, create one following [this tutorial](http://wiki.ros.org/catkin/Tutorials/create_a_workspace)
+
+2. Clone the git repository into the src folder
+```
+cd src
+git clone https://github.com/guihomework/dexterous-manipulation-tutorial.git
+```
+3. In the workspace root start the compilation
+```
+catkin_make
+```
+4. Source the packages
+```
+source devel/setup.bash
+```
+
 ## Tutorials
 
 1.  Preparing a dexterous planning environment
