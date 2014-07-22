@@ -1,5 +1,5 @@
 # Tutorial 2 : Using the planning environment
-## Part 1 : Multifinger planning with interactive markers
+## Multifinger planning with interactive markers
 
 ### Objective
   * Planning multi finger motion requires multiple goal states to be defined, one goal for each fingertip.
@@ -383,10 +383,5 @@ rosrun multifinger_planning_marker multifinger_planning_marker
     ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test6.png)
 7. Plan the motion
     You should see a nice combined movement between start and goal states. if the movement is small, the separation between the fingers might even be close to a constant value, however nothing ensures that in joint-space planning.
-
-## Finger motion planning
-### Perform actions with fingers or single finger
-### Add object as an obstacle
-### Trajectory execution
 
 
