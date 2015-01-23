@@ -10,25 +10,23 @@ This repository contains material for several tutorials dealing with dexterous m
 
 ## Download and compile the tutorial packages
 
-1. Go into your catkin workspace, if you don't have one, create one following [this tutorial](http://wiki.ros.org/catkin/Tutorials/create_a_workspace)
+* Go into your catkin workspace, if you don't have one, create one following [this tutorial](http://wiki.ros.org/catkin/Tutorials/create_a_workspace) . Adapt the workspace creation tutorial to your distribution (we use indigo at CITEC)
 
-2. Clone the git repository into the src folder
+* Clone the git repository into the src folder
 ```
 cd src
-git clone https://github.com/guihomework/dexterous-manipulation-tutorial.git
+git clone https://github.com/ubi-agni/dexterous-manipulation-tutorial.git
 ```
-3. In the workspace root start the compilation
+* In the workspace root start the compilation
 ```
 catkin_make
 ```
-4. Source the packages
+* Source the packages
 ```
 source devel/setup.bash
 ```
 
 ## Tutorials
 
-1.  Preparing a dexterous planning environment
-    * [[Part 1|tuto-prep-part1]] handles the configuration generation using the MoveIt! wizard
-    * [[Part 2|tuto-prep-part2]] handles the creation of a special IK plugin to solve kinematics for coupled joints of the Shadow Hand
+1.  [[Preparing a dexterous planning environment|tuto-prep-part1]] 
 2.  [[Using a dexterous planning environment|tuto-using]]
