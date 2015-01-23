@@ -64,7 +64,14 @@ roslaunch moveit_setup_assistant setup_assistant.launch
     * Add default poses if you like
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant8.png]]
 8. End-effectors
-    * End-effector are needed when a hand/gripper is at the end of an arm, becoming its end-effector even if the hand/gripper it-self has several other kinematics chains. They are not needed here.
+    * End-effectors are usually needed when a hand/gripper is at the end of an arm, becoming its end-effector even if the hand/gripper it-self has several other kinematics chains. 
+    * In a multi-fingered hand, having end-effectors is interesting to activate several end-effectors at the same time for interactive control.
+    * Create an end-effector for the first finger
+    [[media/images/tuto-prep/sr_moveit_hand_config_assistant9a.png]]
+    * Do the same for the other fingers. You might also create one for the palm.
+    [[media/images/tuto-prep/sr_moveit_hand_config_assistant9b.png]]
+8. End-effectors
+    
 9. Generate the MoveIt! configuration files
    * No passive joints are needed
    * Indicate the folder moveit_hand_config in your workspace as the output path.
