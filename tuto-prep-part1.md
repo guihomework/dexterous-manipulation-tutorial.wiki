@@ -38,7 +38,7 @@ This tutorial uses CITEC installation of ROS Indigo and MoveIt! located in /opt/
     ```bash
 roslaunch moveit_setup_assistant setup_assistant.launch 
     ```
-3. Load the URDF file of the shadow motor hand 
+3. Click the **Create New Moveit Configuration Package** button and load the URDF file of the shadow motor hand 
     * The file can be found in
     ```
     /vol/nirobots/ros/indigo/share/sr_description/robots/shadowhand_motor.urdf.xacro
