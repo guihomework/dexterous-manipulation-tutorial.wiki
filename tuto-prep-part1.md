@@ -56,18 +56,15 @@ roslaunch moveit_setup_assistant setup_assistant.launch
     * Create one virtual joint for the base
  [[media/images/tuto-prep/sr_moveit_hand_config_assistant5.png]]
 6. Planning groups 
-    * Create a planning group for the whole hand (including all the fingers) with standard IK using the joint method
+    * Create a planning group with **Add Group** for the whole hand (including all the fingers) using the **Add Joint** method  but with **Kinematic Solver** set to **None**
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant6.png]]
-    * Create one group per finger with standard IK using the chain method (palm to xxtip link)
+    * Create one group per finger using the **Add Kin.Chain** method (palm to xxtip link) and set **Kinematic Solver** set to standard solver **kdl_kinematics_plugin/KDLKinematicsPlugin** 
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant7b.png]]
 7. Robot Poses
     * Add default poses if you like
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant8.png]]
 8. End-effectors
-    * Create an end-effector for the first finger
-    [[media/images/tuto-prep/sr_moveit_hand_config_assistant9a.png]]
-    * Do the same for the other fingers. You might also create one for the palm.
-    [[media/images/tuto-prep/sr_moveit_hand_config_assistant9b.png]]
+    * End-effector are needed when a hand/gripper is at the end of an arm, becoming its end-effector even if the hand/gripper it-self has several other kinematics chains. They are not needed here.
 9. Generate the MoveIt! configuration files
    * No passive joints are needed
    * Indicate the folder moveit_hand_config in your workspace as the output path.
@@ -93,13 +90,17 @@ roslaunch moveit_setup_assistant setup_assistant.launch
     * In The Planning Request panel, activate the **Query Start State**
     * Using the mouse, try move the marker at the tip. **THE FINGER DOES NOT FOLLOW !**
     [[media/images/tuto-prep/sr_moveit_hand_config_demo2.png]]
-    * The generic KDL IK solves 6D IK by default but the fingers only have 3DOF. A not well advertized option permits to handle **position only IK** (3D IK) by adding an option in _config/kinematics.yaml_
-`position_only_ik: True`
-    * This option does not solve the coupling issues in the last two finger joints
-   
-A solution is to write our own IK for the fingers.
-
-This is done in the second part of the tutorial
+    * The generic KDL IK solves 6D IK by default but the fingers only have 3DOF. A not well advertised option permits to handle **position only IK** (3D IK). See next step.
+    * This option does not solve the coupling issues in the last two finger joints. A solution is to write our own IK for the fingers. A [[second part of the preparation|tuto-prep-part2]] covers that optional part but we will skip it. Proceed to step 4.
+4. Update the kinematics.yaml file
+    * Open the moveit_hand_config/config/kinematics.yaml file and add 
+`position_only_ik: True` just after each `kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin`
+5. Redo step 3 and notice one can now move the fingertips.
+6. The setup assistant can be re-used to improve your MoveIt! configuration at any time by launching
+    ```
+    roslaunch moveit_hand_config setup_assistant.launch
+    ```
+    Be aware that, at generation, any file modified manually will not be erased. This is the case for the kinematics.yaml. You should regenerate it **and** patch it again with the _position_only_ik_ option.
 
 ***
-Next see [[Part 2|tuto-prep-part2]] to handle the creation of a special IK plugin to solve kinematics for coupled joints of the Shadow Hand.
+Proceed to the [[second tutorial |tuto-using]] using the planning scene.
