@@ -2,7 +2,7 @@
 
 ## Pre-request
 
-This tutorial suppose you have ROS Hydro + MoveIt! + Shadow Robot packages installed.
+This tutorial uses CITEC installation of ROS Indigo and MoveIt! located in /opt/ros/indigo + Shadow Robot packages build from source located in /vol/nirobots/ros/indigo.
 
 ## Introduction
  This tutorial shows how to setup a planning environment for a multi-fingered hand or an advanced gripper. Since fingers are mini-serial manipulator, MoveIt! can be used to plan their movements. Specific settings are needed to generate a MoveIt! config for such complex robots and will be detailed.
@@ -41,7 +41,7 @@ roslaunch moveit_setup_assistant setup_assistant.launch
 3. Load the URDF file of the shadow motor hand 
     * The file can be found in
     ```
-    /opt/ros/hydro/share/sr_description/robots/shadowhand_motor.urdf.xacro
+    /vol/nirobots/ros/indigo/share/sr_description/robots/shadowhand_motor.urdf.xacro
     ```
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant1.png]]
     * You should see the Shadow hand displayed
