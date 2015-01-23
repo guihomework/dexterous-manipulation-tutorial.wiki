@@ -162,7 +162,7 @@ Then extract the information of the update message, setting the control_goal var
   }
 ```
 #### Menu feedback processing
-The menu has its own callback function, although a menu click is catched in the feedback too.
+The menu has its own callback function, although a menu click is caught in the feedback too.
 A final callback function is added to handle the menu entry clicking
 ```cpp
 void attachCb(const visualization_msgs::InteractiveMarkerFeedbackConstPtr &feedback)
@@ -365,22 +365,22 @@ rosrun multifinger_planning_marker multifinger_planning_marker
 4. Add an interactive marker
     * Use the "add" button to add interactive marker plugin to RVIZ
     * Enable it and set its topic to `interactive_finger_control/update`
-    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test1.png)
+    [[media/images/tuto-using/multifinger_marker-test1.png]]
     * You should see a new marker at the fftip.
 5. Select the `first_finger_thumb group`, or the `shadow_hand` group to get both fftip and thtip effectors active
-    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test2.png)
+    [[media/images/tuto-using/multifinger_marker-test2.png]]
 6. Activate the multifinger marker
     * At the back of the palm, left click on the marker and activate the marker
 
-    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test3.png)
+    [[media/images/tuto-using/multifinger_marker-test3.png]]
 7. Set the goal and start states
     * In the Planning Request panel, activate the **Query Start State** 
     * Move the 3-DOF marker (multifinger marker) to a position at mid-range between first finger and thumb. Note the update will occur on mouse release only.
     * Only a small workspace is accessible to both fingertips separated by 20mm as set in our server.
-    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test4.png)
+    [[media/images/tuto-using/multifinger_marker-test4.png]]
     * Do the same for the start state at a slightly different pose and reactivate both states to see the planning request
 
-    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-using/multifinger_marker-test6.png)
+    [[media/images/tuto-using/multifinger_marker-test6.png]]
 7. Plan the motion
     You should see a nice combined movement between start and goal states. if the movement is small, the separation between the fingers might even be close to a constant value, however nothing ensures that in joint-space planning.
 
