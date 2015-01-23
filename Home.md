@@ -10,16 +10,21 @@ This repository contains material for several tutorials dealing with dexterous m
 
 ## Download and compile the tutorial packages
 
-* Go into your catkin workspace, if you don't have one, create one following [this tutorial](http://wiki.ros.org/catkin/Tutorials/create_a_workspace) . Adapt the workspace creation tutorial to your distribution (we use indigo at CITEC)
-
+* Create a catkin workspace, as an overlay of CITEC ros installation like this
+```
+source /vol/nirobots/ros/indigo/setup.bash
+mkdir -p ~/catkin_ws/src
+cd ~/catkin_ws/src
+catkin_init_workspace
+```
 * Clone the git repository into the src folder
 ```
-cd src
 git clone https://github.com/ubi-agni/dexterous-manipulation-tutorial.git
 ```
-* In the workspace root start the compilation
+* In the workspace root start the compilation (use option -j1 on the lab machines, they have too few RAM)
 ```
-catkin_make
+cd ..
+catkin_make -j1 
 ```
 * Source the packages
 ```
