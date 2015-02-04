@@ -33,7 +33,7 @@ This tutorial uses CITEC installation of ROS Indigo and MoveIt! located in /opt/
 
   * Note: To create a urdf from a xacro.urdf found in agni_description/robot folder use the following command
   ```
-`rospack find xacro`/xacro.py `rospack find agni_description`/robots/file.urdf.xacro >file.urdf
+`rospack find xacro`/xacro.py `rospack find agni_description`/robots/<replace-me>.urdf.xacro > <replace-me>.urdf
   
   ```
 ### Creating the semantic description (SRDF) 
