@@ -59,6 +59,7 @@ roslaunch moveit_setup_assistant setup_assistant.launch
     * Create a planning group for the whole hand (including all the fingers) with standard IK using the joint method
     ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_assistant6.png) 
     * Create one group per finger with standard IK using the chain method (palm to xxtip link)
+    ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_assistant7a.png) 
     ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_assistant7b.png) 
 7. Robot Poses
     * Add default poses if you like
