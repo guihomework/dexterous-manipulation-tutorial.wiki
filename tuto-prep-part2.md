@@ -5,16 +5,16 @@ We suppose you have done [[part 1|tuto-prep-part1]]
 
 ## Part 2 : Writing an IK plugin for MoveIt
 ### Why not use KDL generic IK solvers ?
- * mechanical reason : KDL can solve serial chains but does not handle coupled joints. They are processed as single joint and some IK solutions are then not possible on the real robot.
- * historical reason : Even in the case of non-coupled joints, 3D IK was not accessible when the first arm_navigation config was generated for the Shadow Hand. An option to set KDL to solve position-only IK (3D IK) is now available. For historic reason, even for the thumb without coupled joints, one still uses a specific solver for 3D IK.
+ * design reason : Starting with hydro, the kinematics plugin based on KDL and provided in MoveIt! can solve coupled joints if described with the **mimic** tag. However, the Shadow hand cannot use mimic joints because both joint angles are measured and the slave joint should not be overriden by the joint_state_publisher due to mimic of the master joint.
+ * historical reason : Even in the case of non-coupled joints, 3D IK was not accessible when the first arm_navigation config was generated for the Shadow Hand. An option to set KDL to solve position-only IK (3D IK) is available now.
 
 ### Concept
- * The idea is to write a specific IK solver that handles 3D IK and coupled-joints
+ * The idea is to write a specific IK solver that handles 3D IK and coupled-joints without mimic tag.
  * The solver will be wrapped in a Kinematics Plugin. 
  * The original tutorial to create and integrate custom kinematics as plugins in MoveIt! can be found [here](http://moveit.ros.org/wiki/Kinematics/Custom_Plugin).      
 
 ### Preparation
-The currently used solver (sr_hand_kinematics) is complex as it handles both services and a plugin. A simpler version just acting as a plugin is presented. It works for fingers not for the thumb.
+The currently used solver (sr_hand_kinematics) is complex as it handles both services and a plugin. A simpler version just acting as a plugin is presented in this repository. It works for fingers not for the thumb.
 
 1. Simplified IK with coupling
    * The code for this tutorial is in `hand_ik_coupling_plugin`
@@ -98,7 +98,7 @@ The coupling parameters are also setup in the initialize method. One must set th
       }
     }   
 ```
-The fingers have only 3DOF and hence the IK can solve the problem for 3 task-space variables. In the Weighted Damped Least Square method, a task-space weighting matrix is used to set the orientation to zero to not consider them.
+The fingers have only 3DOF and hence the IK can solve the problem for 3 task-space variables. In the Weighted Damped Least Square (WLSQ) method, a task-space weighting matrix is used to set the orientation to zero to not consider them.
 ```cpp
     Eigen::MatrixXd Mx(6,6); 
     for(unsigned int i=0; i < 6; i++)
@@ -409,7 +409,7 @@ SUMMARY
  * ERRORS: 0
  * FAILURES: 0
 ```
-Sometimes the lf fails to solve some positions. 
+Note: Sometimes the lf fails to solve some positions. 
 
 #### Advertize the plugin
 1. Plugin description file 
