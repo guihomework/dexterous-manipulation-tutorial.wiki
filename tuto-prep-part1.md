@@ -4,6 +4,12 @@
 
 This tutorial suppose you have ROS Hydro/Indigo + MoveIt! + Shadow Robot packages installed.
 
+ ```
+ros-indigo-desktop-full
+ros-indigo-moveit-full
+ros-indigo-sr-description
+ ```
+
 ## Introduction
  This tutorial shows how to setup a planning environment for a multi-fingered hand or an advanced gripper. Since fingers are mini-serial manipulator, MoveIt! can be used to plan their movements. Specific settings are needed to generate a MoveIt! config for such complex robots and will be detailed.
 
