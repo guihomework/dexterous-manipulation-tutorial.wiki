@@ -2,7 +2,7 @@
 
 ## Pre-request
 
-This tutorial suppose you have ROS Hydro/Indigo + MoveIt! + Shadow Robot packages installed.
+This tutorial suppose you have ROS Indigo + MoveIt! + Shadow Robot packages installed.
 
  ```
 ros-indigo-desktop-full
@@ -32,12 +32,12 @@ ros-indigo-sr-description
   * A collision model for the hand is required for planning to handle self-collision or collision with external objects.
   * Collision elements should preferably be composed of primitives to accelerate collision checking, if mesh must be used, they should remain with the least possible amount of vertices.
   * Collision elements should not be separated by large spaces. Fingers might intersect at these spaces.
-  * In hydro, collision model can be composed of several primitives
+  * Starting with ROS hydro, collision model can be composed of several primitives
   * Visual, new and old collision model for comparison
 
     [[media/images/tuto-prep/shadowhand_motor_collisionmodel.png]]
 
-  * Note: MoveIt! can read xacro files but to create a urdf from a xacro.urdf manually use the following command
+  * Note: MoveIt! can read xacro files but if you need to create a urdf from a xacro.urdf manually use the following command (choose a version of shadow hand)
   ```
 `rospack find xacro`/xacro.py `rospack find sr_description`/robots/<replace-me>.urdf.xacro > <replace-me>.urdf
   
@@ -52,7 +52,7 @@ roslaunch moveit_setup_assistant setup_assistant.launch
 3. Click the **Create New Moveit Configuration Package** button and load the URDF file of the shadow motor hand 
     * The file can be found in
     ```
-    /opt/ros/hydro|indigo/share/sr_description/robots/shadowhand_motor.urdf.xacro
+    /opt/ros/indigo/share/sr_description/robots/shadowhand_motor.urdf.xacro
     ```
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant1.png]]
     * You should see the Shadow hand displayed
