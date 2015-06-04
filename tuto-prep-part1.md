@@ -79,7 +79,7 @@ roslaunch moveit_setup_assistant setup_assistant.launch
 8. End-effectors
     * End-effectors are usually needed when a hand/gripper is at the end of an arm, becoming its end-effector even if the hand/gripper it-self has several other kinematics chains. 
     * In a multi-fingered hand, having end-effectors is interesting to activate several end-effectors at the same time for interactive control.
-    * Create an end-effector for the first finger
+    * Create an end-effector for the first finger called **fftip_ee**, with **first_finger** as end-effector group, **fftip** as parent link (the tip is the end-effector of the finger), and **shadow_hand** for the parent group 
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant9a.png]]
     * Do the same for the other fingers. You might also create one for the palm.
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant9b.png]]   
