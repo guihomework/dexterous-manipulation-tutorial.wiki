@@ -62,7 +62,7 @@ roslaunch moveit_setup_assistant setup_assistant.launch
     * Set a medium-low density and click **Regenerate Default Collision Matrix**
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant3.png]]
     * The automatic checking is usually not sufficient, one should re-verify each link pair, especially activating the **Show Non-disabled Link Pairs** to add more pairs and simplify collision checking.
-    Be aware that some links appear adjacent but are not, due to intersecting revolute joints (thumb base/hub and finger knuckles). Hence, one usually also disable the collision between these pairs. 
+    In the Shadow hand, xxknuckle and thbase|hub are inner joints and should never be tested for collision. Due to the knuckles, some joints that are really adjacent (palm-xxproximal) are not automatically considered as adjacent. Hence, one usually also manually disable the collision between these pairs. 
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant4.png]]
 5. Virtual Joints
     * Create one virtual joint for the base
