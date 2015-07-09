@@ -1,5 +1,11 @@
 # Tutorial 2 : Using the planning environment
-## Multifinger planning with interactive markers
+
+## Prerequisite
+It is not necessary to follow [[tutorial 1]] as a prerequisite, since the MoveIt! config and the robot_description 
+are provided. It is however recommanded to have a look at the robot structure of the hand to understand the groups involved
+It is also not necessary to follow the first parts of [[tutorial 2]] as this example is a stand-alone application
+
+## Part 4 : Multifinger planning with interactive markers
 
 ### Objective
   * Planning multi finger motion requires multiple goal states to be defined, one goal for each fingertip.
