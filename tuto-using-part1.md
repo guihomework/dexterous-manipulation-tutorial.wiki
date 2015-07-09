@@ -1,7 +1,7 @@
 # Tutorial 2 : Using the planning environment
 
 ## Prerequisite
-It is not necessary to follow [[tutorial 1]] as a prerequisite, since the MoveIt! config and the robot_description 
+It is not necessary to follow [[tutorial 1|tuto-prep-part1]] as a prerequisite, since the MoveIt! config and the robot_description 
 are provided. It is however recommanded to have a look at the robot structure of the hand to understand the groups involved
 
 ## Part 1 : Access MoveIt! capabilities by program
