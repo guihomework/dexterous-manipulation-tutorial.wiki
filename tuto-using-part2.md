@@ -1,7 +1,7 @@
 # Tutorial 2 : Using the planning environment
 
 ## Prerequisite
-We suppose you have done [[tutorial 2|part 1]] since the same application produced in the first part is continued.
+We suppose you have done [[tutorial 2 part 1|tuto-using-part1]] since the same application produced in the first part is continued.
 
 ## Part 2 : Precise grasping with a dexterous hand
 
