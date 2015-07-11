@@ -486,3 +486,7 @@ To integrate the newly created plugin into MoveIt! two techniques are possible
     * In the Motion Planning panel, planning tab click on **Plan** 
     * You get a solution in a few seconds.
     ![image](https://raw.github.com/guihomework/dexterous-manipulation-tutorial/master/resources/images/tuto-prep/sr_moveit_hand_config_demo6.png) 
+
+***
+Next see [[Tutorial 2 |tuto-using-part1]] dealing with using the MoveIt! configuration of the hand for dexterous motion planning.
+
