@@ -31,4 +31,8 @@ source devel/setup.bash
 1.  Preparing a dexterous planning environment
     * [[Part 1|tuto-prep-part1]] handles the configuration generation using the MoveIt! wizard
     * [[Part 2|tuto-prep-part2]] handles the creation of a special IK plugin to solve kinematics for coupled joints of the Shadow Hand
-2.  [[Using a dexterous planning environment|tuto-using]]
+2.  Using the planning environment
+    * [[Part 1|tuto-using-part1]] Access MoveIt! capabilities by program
+    * [[Part 2|tuto-using-part2]] Precise grasping with a dexterous hand
+    * [[Part 3|tuto-using-part3]] Regrasping with obstacle avoidance
+    * [[Part 4|tuto-using-part4]] Multifinger planning with interactive markers
