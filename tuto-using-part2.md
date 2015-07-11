@@ -25,7 +25,8 @@ The idea is to load some grasps from a yaml file to avoid using a grasp database
 A grasps.yaml is provided in the resources folder.
 
  1. Add this method that loads and fills up a grasp dictionary (code inspired by sr_grasp/utils.py, author: Mark Pitchless, licence GPL)
-```
+
+  ```python
 def load_grasps():
     grasp_yaml = yaml.load(open(resourcepath+'grasps/grasps.yaml'))
     grasps={}
@@ -38,52 +39,63 @@ def load_grasps():
         else:
             grasps[grasp.id] = grasp
     return grasps
-```
+  ```
+  
  2. Initialize the arm group, set the start state to current state, and select the planner and planning time
-```
+  
+  ```python
 arm = MoveGroupCommander("arm")
 arm.set_start_state_to_current_state()
 arm.set_planner_id("RRTstarkConfigDefault") 
 arm.set_planning_time(5.0)
-```
+  ```
+  
  3. load the _four-finger-precision-horizontal_ grasp from the list. 
-```
+  
+  ```python
 grasps = load_grasps()
 four_finger_grasp = grasps['four_finger_precision_horizontal']
-```
-
+  ```
+  
  4. The grasp must be referenced to the object to grasp. The message is updated with the pen as a reference
-```
+  
+  ```python
 four_finger_grasp.grasp_pose.header.frame_id = "pen"
 four_finger_grasp.pre_grasp_approach.direction.header.frame_id = "pen"
 four_finger_grasp.post_grasp_retreat.direction.header.frame_id = "pen"
 four_finger_grasp.post_place_retreat.direction.header.frame_id = "pen"
-```
+  ```
+  
  5. plan and execute a pick action with the two-finger grasp
-```
+  
+  ```python
 ret = arm.pick("pen",[four_finger_grasp])
-``` 
+  ``` 
 You should probably see a message of this type in the moveit terminal somewhere
-```
+  ```python
 Found a contact between 'cup' (type 'Object') and 'lfmiddle' (type 'Robot link'), which constitutes a collision. Contact information is not stored
-```
+  ```
 to better monitor where the grasp fails, add a MarkerArray plugin in rviz and make it point to the `/move_group/display_grasp_markers` topic
 restart your app to see how the hand is displayed red near the cup
 The grasp fails due to the ring and little finger hitting the cup.
 Next step is to use a two-finger grasp pulling away the ring and little fingers during the grasp.
+  
  6. load the _two-finger-precision-horizontal_ grasp from the list. 
-```
+  
+  ```python
 grasps = load_grasps()
 two_finger_grasp = grasps['two_finger_precision_horizontal']
 two_finger_grasp.grasp_pose.header.frame_id = "pen"
 two_finger_grasp.pre_grasp_approach.direction.header.frame_id = "pen"
 two_finger_grasp.post_grasp_retreat.direction.header.frame_id = "pen"
 two_finger_grasp.post_place_retreat.direction.header.frame_id = "pen"
-```
- 6. plan and execute a pick action with the two-finger grasp
-```
+  ```
+  
+ 7. plan and execute a pick action with the two-finger grasp
+  
+  ```python
 ret = arm.pick("pen",[two_finger_grasp])
-``` 
+  ``` 
 If plannig succeeds, you might see the arm executing the reach, approach grasp, retreat sequence.
 Note the object changed color to purple as it is now attached to the hand. 
 
@@ -93,12 +105,14 @@ To understand the importance of the attached object, we will try to place the ob
 The pen is now part of the hand when checking for collision and the planner should fail with the bottom of the cup not hollow.
 
  1. First create a place location as a copy of the pen location, a little higher to drop it in the cup
-```
+
+  ```python
 place_loc = copy.deepcopy(p)
 place_loc.pose.position.z = 0.07 
-``` 
+  ``` 
  2. Flip the cup
-```
+
+  ```python
 p.pose.position.x = 0.7
 p.pose.position.y = 0.7
 p.pose.position.z = 0.0
@@ -109,17 +123,21 @@ p.pose.orientation.w = 0
 scene.remove_world_object("cup")
 scene.add_mesh("cup",p,resourcepath+'objects/cup.dae')
 rospy.sleep(1)
-```
+  ```
+  
  3. Plan and execute a place motion to the place location
-```
+
+  ```python
 ret = arm.place("pen",place_loc)
-```
+  ```
 This action will wail with message similar to 
-```
+  ```python
 Found a contact between 'cup' (type 'Object') and 'pen' (type 'Robot attached'), which constitutes a collision. Contact information is not stored.
-```
+  ```
+  
  4. Reflip the cup open side up
-```
+
+  ```python
 p.pose.orientation.x = 0
 p.pose.orientation.y = 0
 p.pose.orientation.z = 0
@@ -127,10 +145,12 @@ p.pose.orientation.w = 1
 scene.remove_world_object("cup")
 scene.add_mesh("cup",p,resourcepath+'objects/cup.dae')
 rospy.sleep(1)
-```
+  ```
+  
  5. Retry to place 
-```
+
+  ```python
 ret = arm.place("pen",place_loc)
-```
+  ```
 This action will probably work.
 Note, the pen is detached if place task succeeded.
