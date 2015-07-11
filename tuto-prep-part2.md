@@ -19,19 +19,19 @@ The currently used solver (sr_hand_kinematics) is complex as it handles both ser
 1. Simplified IK with coupling
    * The code for this tutorial is in `hand_ik_coupling_plugin`
    * Utilities functions are in hand_ik_utils.cpp to provide
-    - KDL chain access 
-    - Coupling functions to maintain or update the coupling
+     * KDL chain access 
+     * Coupling functions to maintain or update the coupling
    * KDL library extension is available in `kdl_coupling_extension` 
 
 2. Base Kinematic Template
     * MoveIt! provides a kinematic plugin base class with virtual and pure virtual methods.
     * Our plugin must implement at least the pure virtual methods
-     - initialize()
-     - getJointNames() 
-     - getLinkNames()
-     - getPositionFK()
-     - getPositionIK()
-     - searchPositionIK()
+      * initialize()
+      * getJointNames() 
+      * getLinkNames()
+      * getPositionFK()
+      * getPositionIK()
+      * searchPositionIK()
 
 ### Development / Fill in the Kinematics Base template
 The code in `hand_ik_coupling_plugin.cpp` is detailed below
