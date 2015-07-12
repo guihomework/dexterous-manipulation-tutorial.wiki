@@ -83,6 +83,8 @@ Found a contact between 'cup' (type 'Object') and 'lfmiddle' (type 'Robot link')
 
   The grasp fails due to the ring and little finger hitting the cup.
   Next step is to use a two-finger grasp pulling away the ring and little fingers during the grasp.
+
+  [[media/images/tuto-using/pick-succeded.png]]
   
  7. Load the _two-finger-precision-horizontal_ grasp from the list. 
   
@@ -100,9 +102,9 @@ two_finger_grasp.post_place_retreat.direction.header.frame_id = "pen"
   ```python
 ret = arm.pick("pen",[two_finger_grasp])
   ``` 
-  If plannig succeeds, you might see the arm executing the reach, approach grasp, retreat sequence.
+  If planning succeeds, you might see the arm executing the reach, approach grasp, retreat sequence.
   
-  [[media/images/tuto-using/pick-succeeded.png]]
+  [[media/images/tuto-using/lift-succeeded.png]]
   
   Note the object changed color to purple as it is now attached to the hand. 
   
@@ -142,6 +144,8 @@ This action will wail with message similar to
   ```python
 Found a contact between 'cup' (type 'Object') and 'pen' (type 'Robot attached'), which constitutes a collision. Contact information is not stored.
   ```
+
+  [[media/images/tuto-using/place-failed.png]]
   
  4. Reflip the cup open side up
 
@@ -160,5 +164,8 @@ rospy.sleep(1)
   ```python
 ret = arm.place("pen",place_loc)
   ```
-This action will probably work.
-Note, the pen is detached if place task succeeded.
+  This action will probably work.
+
+  [[media/images/tuto-using/place-succeeded.png]] 
+  
+  Note, the pen is detached if place task succeeded.
