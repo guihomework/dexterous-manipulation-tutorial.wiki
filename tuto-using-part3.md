@@ -2,7 +2,7 @@
 
 ## Prerequisite 
 It is not necessary to follow [[tutorial 2 part 1 and 2|tuto-using-part1]] as a prerequisite, since a new application is given, containing most of the result of the two first parts. 
-However the additional packages for tutorial 2 should be installed as described [[Home|here]]
+However the additional packages for tutorial 2 should be installed as described in the [home page](https://github.com/guihomework/dexterous-manipulation-tutorial/wiki)
 
 The application package is called `regrasping_app`. It sets up the environment and arm and hand groups for planning. It loads the required grasps and provides some helper methods.
 
