@@ -71,16 +71,20 @@ four_finger_grasp.post_place_retreat.direction.header.frame_id = "pen"
   ```python
 ret = arm.pick("pen",[four_finger_grasp])
   ``` 
-You should probably see a message of this type in the moveit terminal somewhere
+  You should probably see a message of this type in the moveit terminal somewhere
   ```python
 Found a contact between 'cup' (type 'Object') and 'lfmiddle' (type 'Robot link'), which constitutes a collision. Contact information is not stored
   ```
-to better monitor where the grasp fails, add a MarkerArray plugin in rviz and make it point to the `/move_group/display_grasp_markers` topic
-restart your app to see how the hand is displayed red near the cup
-The grasp fails due to the ring and little finger hitting the cup.
-Next step is to use a two-finger grasp pulling away the ring and little fingers during the grasp.
+  To better monitor where the grasp fails, add a MarkerArray plugin in rviz and make it point to the `/move_group/display_grasp_markers` topic
   
- 6. load the _two-finger-precision-horizontal_ grasp from the list. 
+ 6. Restart your app to see how the hand is displayed red near the cup
+  
+  [[media/images/tuto-using/pick-failed.png]]
+
+  The grasp fails due to the ring and little finger hitting the cup.
+  Next step is to use a two-finger grasp pulling away the ring and little fingers during the grasp.
+  
+ 7. Load the _two-finger-precision-horizontal_ grasp from the list. 
   
   ```python
 grasps = load_grasps()
@@ -91,13 +95,17 @@ two_finger_grasp.post_grasp_retreat.direction.header.frame_id = "pen"
 two_finger_grasp.post_place_retreat.direction.header.frame_id = "pen"
   ```
   
- 7. plan and execute a pick action with the two-finger grasp
+ 8. plan and execute a pick action with the two-finger grasp
   
   ```python
 ret = arm.pick("pen",[two_finger_grasp])
   ``` 
-If plannig succeeds, you might see the arm executing the reach, approach grasp, retreat sequence.
-Note the object changed color to purple as it is now attached to the hand. 
+  If plannig succeeds, you might see the arm executing the reach, approach grasp, retreat sequence.
+  
+  [[media/images/tuto-using/pick-succeeded.png]]
+  
+  Note the object changed color to purple as it is now attached to the hand. 
+  
 
 #### Place the pen back in the cup
 
