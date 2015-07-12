@@ -1,9 +1,9 @@
 # Tutorial 2 : Using the planning environment
 
 ## Prerequisite
-It is not necessary to follow [[tutorial 1]] as a prerequisite, since the MoveIt! config and the robot_description 
-are provided. It is however recommanded to have a look at the robot structure of the hand to understand the groups involved
-It is also not necessary to follow the first parts of [[tutorial 2]] as this example is a stand-alone application
+It is not necessary to follow [[tutorial 1|tuto-prep-part1]] as a prerequisite, since the MoveIt! config and the robot_description 
+are provided. It is however recommended to have a look at the robot structure of the hand to understand the groups involved
+It is also not necessary to follow the first parts of [[tutorial 2|tuto-using-part1]] as this example is a stand-alone application
 
 ## Part 4 : Multifinger planning with interactive markers
 
@@ -14,7 +14,7 @@ It is also not necessary to follow the first parts of [[tutorial 2]] as this exa
 
 ### Understanding interactive markers
 
-In the previous tutorial Interactive markers where used in RVIZ to move the end-effectors. This is a quick overview of how they work. The original tutorial to understand interactive markers is [there](http://wiki.ros.org/rviz/Tutorials/Interactive%20Markers%3A%20Getting%20Started)
+In the previous tutorial Interactive markers where used in RViz to move the end-effectors. This is a quick overview of how they work. The original tutorial to understand interactive markers is [there](http://wiki.ros.org/rviz/Tutorials/Interactive%20Markers%3A%20Getting%20Started)
 
 #### What are interactive marker
 
