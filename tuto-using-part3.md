@@ -1,11 +1,9 @@
 # Tutorial 2 : Using the planning environment
 
 ## Prerequisite 
-It is not necessary to follow [[tutorial 2 part 1 and 2|tuto-using-part1]] as a prerequisite, since a new application is given, 
-containing most of the result of the two first parts. 
+It is not necessary to follow [[tutorial 2 part 1 and 2|tuto-using-part1]] as a prerequisite, since a new application is given, containing most of the result of the two first parts. 
 
-The application package is called `regrasping_app`. It sets up the environment and arm and hand groups for planning
-It loads the required grasps and provides some helper methods.
+The application package is called `regrasping_app`. It sets up the environment and arm and hand groups for planning. It loads the required grasps and provides some helper methods.
 
 The application will move the arm to the end of the pick pose with the pen in the hand (see previous part for more details)
 
@@ -19,7 +17,7 @@ The application will move the arm to the end of the pick pose with the pen in th
 Starting from the two-finger grasp of the pen, the objective is to regrasp the pen with a four-finger grasp.
 To this end, the ring and little fingers must be moved to the four finger grasp pose without colliding with the pen.
 
-Hence, the ring and little fingers must be planned seperately while the other fingers remain in their grasp posture. 
+Hence, the ring and little fingers must be planned separately while the other fingers remain in their grasp posture. 
 
 
  1. In the given regrasping_app.py code, after the pick task, instantiate the ring and little finger groups
@@ -78,4 +76,4 @@ rosrun regrasping_app regrasping_app.py
   
 You should see the ring finger nicely expanding without hitting the pen and approaching the final position near the pen.
 
-Redo the same operation for the little finger
+Redo the same operation for the little finger and test it. 
