@@ -4,17 +4,18 @@
 
 ### System requirements
 
-Make sure you installed the extra packages required for this tutorial as explained [[Home|here]]
+Make sure you installed the extra packages required for this tutorial as explained in the [home page](https://github.com/guihomework/dexterous-manipulation-tutorial/wiki/)
 
 ### Robotic setup
 
-In tutorial 2, a Shadow hand is mounted on a robot arm UR10 from universal robot. The robot_description and the full MoveIt! configuration is given in the repository. 
+In tutorial 2, a Shadow hand is mounted on a robot arm UR10 from Universal Robot. 
 
 [[media/images/tuto-using/ur10-shadow.png]]
 
+The robot_description and the full MoveIt! configuration is given in the repository. 
+
 ### Previous tutorials
-It is not necessary to follow [[tutorial 1|tuto-prep-part1]] as a prerequisite, since the MoveIt! config and the robot_description 
-are provided. It is however recommended to have a look at the robot structure of the hand to understand the groups involved
+It is not necessary to follow [[tutorial 1|tuto-prep-part1]] as a prerequisite, since the MoveIt! config and the robot_description are provided. It is however recommended to have a look at the robot structure of the hand to understand the groups involved
 
 ## Part 1 : Access MoveIt! capabilities by program
 
@@ -39,14 +40,19 @@ For a full description of the API, visit this [link](http://docs.ros.org/indigo/
 
 #### Create a new application
 
- 1. Create a python package depending on rospy, rospack, moveit_commander, moveit_msgs, geometry_msgs
+ 1. In the dexterous-manipulation-tutorial folder, create a python package depending on rospy, rospack, moveit_commander, moveit_msgs, geometry_msgs
  
   ```bash
 catkin_create_pkg grasp_app rospy rospack moveit_commander moveit_msgs geometry_msgs
-cd src
+cd grasp_app/src
   ```
   
  2. Create `grasp_app.py` with your favorite editor and make it executable
+
+  ```bash
+chmod a+x grasp_app.py
+  ```
+  
  3. Add these basic code snippets as a base
    
   ```python
@@ -74,12 +80,13 @@ if __name__ == "__main__":
     rospy.loginfo("Stopping grasp app")
   ``` 
   
- 4. Test it
+ 4. Test it. 
   
   ```bash
 roscore
 rosrun grasp_app grasp_app.py 
   ```
+  It should display `Starting grasp app`. 
 
 #### Interact with the scene by adding a ground plane and an object
 
@@ -135,7 +142,7 @@ p.pose.position.z = 0.0
 scene.add_mesh("cup",p,resourcepath+'objects/cup.dae')
   ```
   
- 7. Modify the previous pose and add mesh for the cup
+ 7. Modify the previous pose and add mesh for the pen
 
   ```python
 p.pose.position.x = 0.72
@@ -154,7 +161,7 @@ roslaunch shadow_ur10_moveit_config demo.launch
   ```python
 rosrun grasp_app grasp_app.py 
   ```
-  You should see a plane, a cup and an object inside added to the scene in rviz
+  You should see a plane, a cup and a pen inside, all added to the scene in RViz
 
   [[media/images/tuto-using/planning-env-objects.png]]
 
@@ -195,10 +202,11 @@ motionplan = arm.plan()
   
   [[media/images/tuto-using/gamma-plantrail.png]]
   
- 5. Add the execution of the previous motion plan (and try it)
+ 5. Add the execution of the previous motion plan (and try it). The execution was made possible by setting `allow_trajectory_execution` to `True` in the MoveIt! launch files.
 
   ```
 arm.execute(motionplan)
+rospy.sleep(1)
   ```
   You should see the arm in the final target posture (the motion plan is still displayed in a loop)
   
