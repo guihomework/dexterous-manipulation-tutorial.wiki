@@ -27,37 +27,28 @@ A grasps.yaml is provided in the resources folder.
  1. Add this method that loads and fills up a grasp dictionary (code inspired by sr_grasp/utils.py, author: Mark Pitchless, licence GPL)
 
   ```python
-def load_grasps():
-    grasp_yaml = yaml.load(open(resourcepath+'grasps/grasps.yaml'))
-    grasps={}
-    for g in grasp_yaml:
-        grasp = Grasp()
-        genpy.message.fill_message_args(grasp, g)
+  def load_grasps():
+      grasp_yaml = yaml.load(open(resourcepath+'grasps/grasps.yaml'))
+      grasps={}
+      for g in grasp_yaml:
+          grasp = Grasp()
+          genpy.message.fill_message_args(grasp, g)
             
-        if grasp.id is None or grasp.id == "":
-            raise Exception("Grasp has no id")
-        else:
-            grasps[grasp.id] = grasp
-    return grasps
+          if grasp.id is None or grasp.id == "":
+              raise Exception("Grasp has no id")
+          else:
+              grasps[grasp.id] = grasp
+      return grasps
   ```
-  
- 2. Initialize the arm group, set the start state to current state, and select the planner and planning time
-  
-  ```python
-arm = MoveGroupCommander("arm")
-arm.set_start_state_to_current_state()
-arm.set_planner_id("RRTstarkConfigDefault") 
-arm.set_planning_time(5.0)
-  ```
-  
- 3. load the _four-finger-precision-horizontal_ grasp from the list. 
+    
+ 2. load the _four-finger-precision-horizontal_ grasp from the list. 
   
   ```python
 grasps = load_grasps()
 four_finger_grasp = grasps['four_finger_precision_horizontal']
   ```
   
- 4. The grasp must be referenced to the object to grasp. The message is updated with the pen as a reference
+ 3. The grasp must be referenced to the object to grasp. The message is updated with the pen as a reference
   
   ```python
 four_finger_grasp.grasp_pose.header.frame_id = "pen"
@@ -65,14 +56,20 @@ four_finger_grasp.pre_grasp_approach.direction.header.frame_id = "pen"
 four_finger_grasp.post_grasp_retreat.direction.header.frame_id = "pen"
 four_finger_grasp.post_place_retreat.direction.header.frame_id = "pen"
   ```
-  
- 5. plan and execute a pick action with the two-finger grasp
+ 4. Remove any previous attached pen from the arm group
   
   ```python
+arm.detach_object("pen")
+  ```
+  
+ 5. Plan and execute a pick action with the two-finger grasp
+  
+  ```python
+arm.detach_object("pen")
 ret = arm.pick("pen",[four_finger_grasp])
   ``` 
   You should probably see a message of this type in the moveit terminal somewhere
-  ```python
+  ```
 Found a contact between 'cup' (type 'Object') and 'lfmiddle' (type 'Robot link'), which constitutes a collision. Contact information is not stored
   ```
   To better monitor where the grasp fails, add a MarkerArray plugin in rviz and make it point to the `/move_group/display_grasp_markers` topic
@@ -89,7 +86,6 @@ Found a contact between 'cup' (type 'Object') and 'lfmiddle' (type 'Robot link')
  7. Load the _two-finger-precision-horizontal_ grasp from the list. 
   
   ```python
-grasps = load_grasps()
 two_finger_grasp = grasps['two_finger_precision_horizontal']
 two_finger_grasp.grasp_pose.header.frame_id = "pen"
 two_finger_grasp.pre_grasp_approach.direction.header.frame_id = "pen"
@@ -140,8 +136,8 @@ rospy.sleep(1)
   ```python
 ret = arm.place("pen",place_loc)
   ```
-This action will wail with message similar to 
-  ```python
+This action will fail with a message similar to 
+  ```
 Found a contact between 'cup' (type 'Object') and 'pen' (type 'Robot attached'), which constitutes a collision. Contact information is not stored.
   ```
 
