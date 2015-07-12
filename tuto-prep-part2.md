@@ -1,7 +1,7 @@
 # Tutorial 1
 
 ## Pre-prequest 
-We suppose you have done [[part 1|tuto-prep-part1]]
+We suppose you have done [[Tutorial 1 part 1|tuto-prep-part1]]
 
 ## Part 2 : Writing an IK plugin for MoveIt
 ### Why not use KDL generic IK solvers ?

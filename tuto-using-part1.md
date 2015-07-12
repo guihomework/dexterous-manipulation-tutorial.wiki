@@ -1,6 +1,11 @@
 # Tutorial 2 : Using the planning environment
 
 ## Prerequisite
+
+### System requirements
+
+Make sure you installed the extra packages required for this tutorial as explained [[Home|here]]
+
 ### Robotic setup
 
 In tutorial 2, a Shadow hand is mounted on a robot arm UR10 from universal robot. The robot_description and the full MoveIt! configuration is given in the repository. 
