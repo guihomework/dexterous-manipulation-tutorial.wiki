@@ -1,11 +1,17 @@
 # Tutorial 2 : Using the planning environment
 
 ## Prerequisite
+### Robotic setup
+
+In tutorial 2, a Shadow hand is mounted on a robot arm UR10 from universal robot. The robot_description and the full MoveIt! configuration is given in the repository. 
+
+[[media/images/tuto-using/ur10-shadow.png]]
+
+### Previous tutorials
 It is not necessary to follow [[tutorial 1|tuto-prep-part1]] as a prerequisite, since the MoveIt! config and the robot_description 
-are provided. It is however recommanded to have a look at the robot structure of the hand to understand the groups involved
+are provided. It is however recommended to have a look at the robot structure of the hand to understand the groups involved
 
 ## Part 1 : Access MoveIt! capabilities by program
-
 
 ### Objective
   * Access all necessary MoveIt! planning capabilities via a program
@@ -13,7 +19,7 @@ are provided. It is however recommanded to have a look at the robot structure of
 
 ### Python API for MoveIt!
 
-This tutorial is dedicated to discovery of the required elements of the Python API to MoveIt! for arm and hand grasping.
+This tutorial is dedicated to the discovery of the required elements of the Python API to MoveIt! for arm and hand grasping.
 For a full description of the API, visit this [link](http://docs.ros.org/indigo/api/moveit_commander/html/namespacemoveit__commander.html)
 
 #### API main methods overview
@@ -28,17 +34,17 @@ For a full description of the API, visit this [link](http://docs.ros.org/indigo/
 
 #### Create a new application
 
- * Create a python package depending on rospy, rospack, moveit_commander, moveit_msgs, geometry_msgs
+ 1. Create a python package depending on rospy, rospack, moveit_commander, moveit_msgs, geometry_msgs
  
-```bash
+  ```bash
 catkin_create_pkg grasp_app rospy rospack moveit_commander moveit_msgs geometry_msgs
 cd src
-```
-
- * Create `grasp_app.py` with your favorite editor and make it executable
- * Add these basic code snippets as a base
- 
-```python
+  ```
+  
+ 2. Create `grasp_app.py` with your favorite editor and make it executable
+ 3. Add these basic code snippets as a base
+   
+  ```python
 #!/usr/bin/env python
  
 import sys
@@ -61,13 +67,14 @@ if __name__ == "__main__":
     rospy.spin()
     roscpp_shutdown()
     rospy.loginfo("Stopping grasp app")
-``` 
- * test it
-
-```bash
+  ``` 
+  
+ 4. Test it
+  
+  ```bash
 roscore
 rosrun grasp_app grasp_app.py 
-```
+  ```
 
 #### Interact with the scene by adding a ground plane and an object
 
@@ -135,15 +142,22 @@ scene.add_mesh("pen",p,resourcepath+'objects/pen.dae')
 
   ```python
 roslaunch shadow_ur10_moveit_config demo.launch
+  ```
+  [[media/images/tuto-using/plannig_env.png]]
+  
+  Then run your application
+  ```python
 rosrun grasp_app grasp_app.py 
-```
-You should see a plane, a cup and an object inside added to the scene in rviz
+  ```
+  You should see a plane, a cup and an object inside added to the scene in rviz
+
+  [[media/images/tuto-using/planning-env-objects.png]]
 
 #### Using the group
 
-The group class permit to access a specific group of your robot system (SRDF)
+The group class permits to access a specific group of your robot system (SRDF)
 
- 1. Intantiate the RobotCommander class and list the available planning groups
+ 1. Instantiate the RobotCommander class and list the available planning groups
 
   ```python
 robot = RobotCommander()
@@ -172,14 +186,18 @@ arm.set_named_target("gamma")
   ```python
 motionplan = arm.plan()
   ```
-You should see the motion plan being displayed in a loop.
+  You should see the motion plan being displayed in a loop.
+  
+  [[media/images/tuto-using/gamma-plantrail.png]]
   
  5. Add the execution of the previous motion plan (and try it)
 
   ```
 arm.execute(motionplan)
   ```
-You should see the arm in the final target posture (the motion plan is still displayed in a loop) 
+  You should see the arm in the final target posture (the motion plan is still displayed in a loop)
+  
+  [[media/images/tuto-using/gamma-succeeded.png]] 
  
  6. Add a new target and a direct execution with the command `go`
 
@@ -198,7 +216,9 @@ hand.set_planning_time(10.0)
 hand.set_named_target("victory")
 hand.go()
   ```
-You should see a final state like this 
+  You should see a final state like this 
+  
+  [[media/images/tuto-using/victory.png]]
 
 Victory !, you finished the first part of the second tutorial
 
