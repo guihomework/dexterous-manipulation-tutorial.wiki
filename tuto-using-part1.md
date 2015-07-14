@@ -56,28 +56,28 @@ chmod a+x grasp_app.py
  3. Add these basic code snippets as a base
    
   ```python
-#!/usr/bin/env python
+  #!/usr/bin/env python
  
-import sys
-import rospy
-import rospkg, genpy
-import yaml
-import copy
+  import sys
+  import rospy
+  import rospkg, genpy
+  import yaml
+  import copy
+  
+  from moveit_commander import RobotCommander, PlanningSceneInterface, MoveGroupCommander
+  from moveit_commander import roscpp_initialize, roscpp_shutdown
+  from moveit_msgs.msg import RobotState, Grasp
+  from geometry_msgs.msg import PoseStamped
 
-from moveit_commander import RobotCommander, PlanningSceneInterface, MoveGroupCommander
-from moveit_commander import roscpp_initialize, roscpp_shutdown
-from moveit_msgs.msg import RobotState, Grasp
-from geometry_msgs.msg import PoseStamped
-
-if __name__ == "__main__":
-    roscpp_initialize(sys.argv)
-    rospy.init_node('moveit_grasp_app', anonymous=True)
-    rospy.loginfo("Starting grasp app")
-    # add some code here
-    
-    rospy.spin()
-    roscpp_shutdown()
-    rospy.loginfo("Stopping grasp app")
+  if __name__ == "__main__":
+      roscpp_initialize(sys.argv)
+      rospy.init_node('moveit_grasp_app', anonymous=True)
+      rospy.loginfo("Starting grasp app")
+      # add some code here
+      
+      rospy.spin()
+      roscpp_shutdown()
+      rospy.loginfo("Stopping grasp app")
   ``` 
   
  4. Test it. 
