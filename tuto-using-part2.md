@@ -7,7 +7,7 @@ We suppose you have done [[tutorial 2 part 1|tuto-using-part1]] since the same a
 
 ### Objective
   * Executing a pick and a place action
-  * Useing a specific grasp.msg
+  * Using a specific `Grasp.msg`
   * Understanding reference objects and attached objects
 
 #### Pick the pen
@@ -65,10 +65,9 @@ arm.detach_object("pen")
  5. Plan and execute a pick action with the two-finger grasp
   
   ```python
-arm.detach_object("pen")
 ret = arm.pick("pen",[four_finger_grasp])
   ``` 
-  You should probably see a message of this type in the moveit terminal somewhere
+  You should probably see a message of this type in the MoveIt! terminal somewhere
   ```
 Found a contact between 'cup' (type 'Object') and 'lfmiddle' (type 'Robot link'), which constitutes a collision. Contact information is not stored
   ```
