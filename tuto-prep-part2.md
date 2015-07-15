@@ -449,7 +449,7 @@ To integrate the newly created plugin into MoveIt! two techniques are possible
     * Edit the `kinematics.yaml` file in `sr_moveit_hand_config` and change
     ```yaml
     first_finger:
-      kinematics_solver: hand_kinematics/HandKinematicsPlugin
+      kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
     ```
     by
     ```yaml
