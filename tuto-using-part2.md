@@ -164,3 +164,5 @@ ret = arm.place("pen",place_loc)
   [[media/images/tuto-using/place-succeeded.png]] 
   
   Note, the pen is detached if place task succeeded.
+
+Regrasping is done in the next [[tutorial 2 part 3|tuto-using-part3]].
