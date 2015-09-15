@@ -5,7 +5,7 @@ We suppose you have done [[Tutorial 1 part 1|tuto-prep-part1]]
 
 ## Part 2 : Writing an IK plugin for MoveIt
 ### Why not use KDL generic IK solvers ?
- * design reason : Starting with hydro, the kinematics plugin based on KDL and provided in MoveIt! can solve coupled joints if described with the **mimic** tag. However, the Shadow hand cannot use mimic joints because both joint angles are measured and the slave joint should not be overriden by the joint_state_publisher due to mimic of the master joint.
+ * design reason : Starting with hydro, the kinematics plugin based on KDL and provided in MoveIt! can solve coupled joints if described with the [**mimic** tag](http://wiki.ros.org/urdf/XML/joint). However, the Shadow hand cannot use mimic joints because both joint angles are measured and the slave joint should not be overriden by the joint_state_publisher due to mimic of the master joint.
  * historical reason : Even in the case of non-coupled joints, 3D IK was not accessible when the first arm_navigation config was generated for the Shadow Hand. An option to set KDL to solve position-only IK (3D IK) is available now.
 
 ### Concept
@@ -489,4 +489,3 @@ To integrate the newly created plugin into MoveIt! two techniques are possible
 
 ***
 Next see [[Tutorial 2 |tuto-using-part1]] dealing with using the MoveIt! configuration of the hand for dexterous motion planning.
-
