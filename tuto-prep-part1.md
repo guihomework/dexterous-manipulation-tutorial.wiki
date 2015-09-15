@@ -71,9 +71,11 @@ roslaunch moveit_setup_assistant setup_assistant.launch
     * Add default poses if you like
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant8.png]]
 8. End-effectors
-    * End-effectors are usually needed when a hand/gripper is at the end of an arm, becoming its end-effector even if the hand/gripper it-self has several other kinematics chains. 
-    * In a multi-fingered hand, having end-effectors is interesting to activate several end-effectors at the same time for interactive control.
-    * Create an end-effector for the first finger called **fftip_ee**, with **first_finger** as end-effector group, **fftip** as parent link (the tip is the end-effector of the finger), and **shadow_hand** for the parent group 
+    * Defining an end-effector will allow for interactively defining start and goal poses in rviz. To this end, an interactive marker will be created at the location of the specified **parent link**.
+    * Additionally, the links of the end-effector **group** will be considered for collision checking.
+    * Usually an end-effector is defined as the hand/gripper at the end of an arm. In this case, the end-effector group (hand) and the parent group (arm) do not share any joints or links.
+    * Here, we want to define an end-effector for each fingertip to allow for interactive finger positioning. We will use the finger as the *end-effector group* and the whole hand as the *parent group*.  In this case, both groups have some common joints and links. Note, that the *parent link* needs to be part of the *parent group*.
+    * Thus, create an end-effector for the first finger called **fftip_ee**, with **first_finger** as *end-effector group*, **fftip** as *parent_link* (the tip is the end-effector of the finger), and **shadow_hand** for the parent group 
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant9a.png]]
     * Do the same for the other fingers. You might also create one for the palm.
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant9b.png]]   
