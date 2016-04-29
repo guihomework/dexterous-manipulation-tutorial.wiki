@@ -54,12 +54,18 @@ Tutorial 2 requires extra packages to be compiled from source. They will be inst
   
 The procedure will install the required source files and compile them
 
-1. Create a catkin workspace called shadow_ws following [this tutorial](http://wiki.ros.org/catkin/Tutorials/create_a_workspace)
+1. Create a catkin workspace called shadow_ws using catkin tools
+
+  ```bash
+sudo apt-get install python-catkin-tools
+mkdir -p shadow_ws/src
+cd shadow_ws
+catkin init
+catkin config --extend /opt/ros/indigo --install
+  ```
 2. Copy [this](https://github.com/guihomework/dexterous-manipulation-tutorial/wiki/media/.rosinstall) `.rosinstall` file in the src folder. Be warned that this is not the latest source code from shadow but one working for this tutorial
 3. Call `wstool update`
-4. Source the system install of ros  `source /opt/ros/indigo/setup.bash`
-5. Call `catkin_make` in the workspace root
-6. Call `catkin_make install` in the workspace root
+4. Call `catkin build` in the workspace root
 
 In up coming workspace creation, always source this new installed workspace 
 
