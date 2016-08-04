@@ -382,7 +382,7 @@ Finally the joint values are used to compute a new pose and checked against the 
 #### Run the test
  To run the test in your workspace
 ```bash
-catkin_make run_tests_hand_ik_coupling_plugin
+catkin build --catkin-make-args run_tests
 ```
 you should see a result such as 
 ```
