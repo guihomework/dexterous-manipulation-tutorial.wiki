@@ -92,7 +92,7 @@ source shadow_ws/install/setup.bash
 4. In the workspace root start the compilation
 
   ```
-catkin_make
+catkin build
   ```
   
 5. Source your workspace
