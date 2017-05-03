@@ -62,7 +62,7 @@ A workspace must be setup as indicated on the [home page](https://github.com/gui
     * Create one virtual joint for the base
  [[media/images/tuto-prep/sr_moveit_hand_config_assistant5.png]]
 6. Planning groups 
-    * Create a planning group with **Add Group** for the whole hand (including all the fingers but without the tip joints) using the **Add Joint** method  but with **Kinematic Solver** set to **None**
+    * Create a planning group with **Add Group** for the whole hand (including all the fingers) using the **Add Joint** method  but with **Kinematic Solver** set to **None**
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant6.png]]
     * Create one group per finger using the **Add Kin.Chain** method (palm to xxtip link) and set **Kinematic Solver** set to standard solver **kdl_kinematics_plugin/KDLKinematicsPlugin** 
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant7a.png]]
