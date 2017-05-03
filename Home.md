@@ -36,17 +36,17 @@ System requirements are different if you want to do tutorial 1 only or both tuto
 
 Tutorial 1 supposes you have at least ROS Indigo + MoveIt! + some Shadow Robot packages installed.
 Use your package manager to install the following system dependencies
- ```
-ros-indigo-desktop-full
-ros-indigo-moveit-full
-ros-indigo-sr-description
+```
+ros-kinetic-desktop-full
+ros-kinetic-moveit
 ```
 
 ### Additional requirements for tutorial 2
 
 Tutorial 2 requires extra packages to be compiled from source. They will be installed locally in the workspace as an overlay of the ROS system install.
 
-  * shadow_robot
+  * sr_common
+  * sr_core
   * ros_ethercat
   * sr_ur_arm
   * universal_robot
@@ -82,7 +82,7 @@ git clone https://github.com/guihomework/dexterous-manipulation-tutorial.git
 3. Source the system packages OR the shadow_ws workspace for tutorial 2
   
   ```
-source opt/ros/indigo/setup.bash
+source opt/ros/kinetic/setup.bash
   ```
 *or*
   ```
