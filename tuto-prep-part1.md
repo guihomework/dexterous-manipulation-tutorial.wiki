@@ -42,12 +42,12 @@ A workspace must be setup as indicated on the [home page](https://github.com/gui
     
 2. Launch MoveIt! setup assistant
     ```
-roslaunch moveit_setup_assistant setup_assistant.launch 
+    roslaunch moveit_setup_assistant setup_assistant.launch 
     ```
 3. Click the **Create New Moveit Configuration Package** button and load the URDF file of the shadow motor hand 
     * The file can be found in
     ```
-    /opt/ros/indigo/share/sr_description/robots/shadowhand_motor.urdf.xacro
+    /your/workspace/src/sr_common/sr_description/robots/shadowhand_motor.urdf.xacro
     ```
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant1.png]]
     * You should see the Shadow hand displayed
