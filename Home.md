@@ -45,6 +45,7 @@ ros-kinetic-moveit
 
 Tutorial 2 requires extra packages to be compiled from source. They will be installed locally in the workspace as an overlay of the ROS system install.
 
+  * pr2_mechanism_msgs
   * sr_common
   * sr_core
   * ros_ethercat
