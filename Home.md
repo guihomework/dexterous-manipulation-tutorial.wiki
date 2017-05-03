@@ -61,7 +61,7 @@ sudo apt-get install python-catkin-tools
 mkdir -p shadow_ws/src
 cd shadow_ws
 catkin init
-catkin config --extend /opt/ros/indigo --install
+catkin config --extend /opt/ros/kinetic --install
   ```
 2. Copy [this](https://github.com/guihomework/dexterous-manipulation-tutorial/wiki/media/.rosinstall) `.rosinstall` file in the src folder. Be warned that this is not the latest source code from shadow but one working for this tutorial
 3. Call `wstool update`
