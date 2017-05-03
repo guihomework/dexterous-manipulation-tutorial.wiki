@@ -55,14 +55,14 @@ A workspace must be setup as indicated on the [home page](https://github.com/gui
 4. Generate the self-collision matrix
     * Set a medium-low density and click **Regenerate Default Collision Matrix**
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant3.png]]
-    * The automatic checking is usually not sufficient, one should re-verify each link pair, especially activating the **Show Non-disabled Link Pairs** to add more pairs and simplify collision checking.
+    * The automatic checking is usually not sufficient, one should re-verify each link pair, especially activating the **Show Non-disabled Link Pairs** to add more pairs and simplify collision checking. The **matrix view** is very practical, activate it.
     In the Shadow hand, xxknuckle and thbase|hub are inner joints and should never be tested for collision. Due to the knuckles, some joints that are really adjacent (palm-xxproximal) are not automatically considered as adjacent. Hence, one usually also manually disable the collision between these pairs. 
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant4.png]]
 5. Virtual Joints
     * Create one virtual joint for the base
  [[media/images/tuto-prep/sr_moveit_hand_config_assistant5.png]]
 6. Planning groups 
-    * Create a planning group with **Add Group** for the whole hand (including all the fingers) using the **Add Joint** method  but with **Kinematic Solver** set to **None**
+    * Create a planning group with **Add Group** for the whole hand (including all the fingers but without the tip joints) using the **Add Joint** method  but with **Kinematic Solver** set to **None**
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant6.png]]
     * Create one group per finger using the **Add Kin.Chain** method (palm to xxtip link) and set **Kinematic Solver** set to standard solver **kdl_kinematics_plugin/KDLKinematicsPlugin** 
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant7a.png]]
