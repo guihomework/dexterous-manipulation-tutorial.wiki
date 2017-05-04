@@ -26,7 +26,7 @@ It is not necessary to follow [[tutorial 1|tuto-prep-part1]] as a prerequisite, 
 ### Python API for MoveIt!
 
 This tutorial is dedicated to the discovery of the required elements of the Python API to MoveIt! for arm and hand grasping.
-For a full description of the API, visit this [link](http://docs.ros.org/indigo/api/moveit_commander/html/namespacemoveit__commander.html)
+For a full description of the API, visit this [link](http://docs.ros.org/kinetic/api/moveit_commander/html/namespacemoveit__commander.html)
 
 #### API main methods overview
 
@@ -40,7 +40,7 @@ For a full description of the API, visit this [link](http://docs.ros.org/indigo/
 
 #### Create a new application
 
- 1. In the dexterous-manipulation-tutorial folder, create a python package depending on rospy, rospack, moveit_commander, moveit_msgs, geometry_msgs
+ 1. In the dexterous-manipulation-tutorial folder, create a python package depending on rospy, rospack, moveit_commander, moveit_msgs, geometry_msgs --rosdistro kinetic
  
   ```bash
 catkin_create_pkg grasp_app rospy rospack moveit_commander moveit_msgs geometry_msgs
