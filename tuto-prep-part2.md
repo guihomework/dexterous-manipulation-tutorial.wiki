@@ -11,7 +11,7 @@ We suppose you have done [[Tutorial 1 part 1|tuto-prep-part1]]
 ### Concept
  * The idea is to write a specific IK solver that handles 3D IK and coupled-joints without mimic tag.
  * The solver will be wrapped in a Kinematics Plugin. 
- * The original tutorial to create and integrate custom kinematics as plugins in MoveIt! can be found [here](http://moveit.ros.org/wiki/Kinematics/Custom_Plugin).      
+ * The original tutorial to create and integrate custom kinematics as plugins in MoveIt! can be found  [~~here~~ (deadlink)](http://moveit.ros.org/wiki/Kinematics/Custom_Plugin) **similar tuto** [here](http://picknik.io/moveit_wiki/index.php?title=Kinematics/Custom_Plugin)
 
 ### Preparation
 The currently used solver (sr_hand_kinematics) is complex as it handles both services and a plugin. A simpler version just acting as a plugin is presented in this repository. It works for fingers not for the thumb.
