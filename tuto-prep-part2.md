@@ -415,29 +415,29 @@ Note: Sometimes the lf fails to solve some positions.
 1. Plugin description file 
     * The file `hand_ik_coupling_plugin.xml` describes the plugin
     ```xml
-<library path="lib/libhand_ik_coupling_plugin">
-  <class name="hand_ik_coupling_plugin/HandIKCouplingPlugin" type="hand_kinematics::HandIKCouplingPlugin" base_class_type="kinematics::KinematicsBase">
-    <description>
-      Computation of forward and inverse kinematics for the fingers of the Shadow Hand, including coupling.
-    </description>
-  </class>
-</library>
+    <library path="lib/libhand_ik_coupling_plugin">
+      <class name="hand_ik_coupling_plugin/HandIKCouplingPlugin" type="hand_kinematics::HandIKCouplingPlugin" base_class_type="kinematics::KinematicsBase">
+        <description>
+          Computation of forward and inverse kinematics for the fingers of the Shadow Hand, including coupling.
+        </description>
+      </class>
+    </library>
     ```
 2. Export the plugin
     * In `package.xml` the description file is exported
     ```xml
-<export>
+    <export>
           <moveit_core plugin="${prefix}/hand_ik_coupling_plugin.xml" />
-  </export>
+    </export>
     ```
 3. Check that the plugin is seen by ROS as a plugin
     * source the new environment
     ```bash
-source devel/setup.bash
+    source devel/setup.bash
     ```
     * launch 
     ```bash
-rospack plugins --attrib=plugin moveit_core
+    rospack plugins --attrib=plugin moveit_core
     ```
     You should see your new plugin in the list
 
