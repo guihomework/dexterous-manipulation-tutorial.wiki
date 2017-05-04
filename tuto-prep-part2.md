@@ -298,7 +298,7 @@ A plugin loader is created to handle a kinematics plugin
 Then our plugin is instantiated
 ```cpp
     std::string plugin_name="hand_ik_coupling_plugin/HandIKCouplingPlugin";
-    kinematics_solver_ = kinematics_loader_->createInstance(plugin_name);
+    kinematics_solver_ = kinematics_loader_->createUniqueInstance(plugin_name);
 ```
 and initialized. A first test is done on the result on the initialization
 ```cpp
