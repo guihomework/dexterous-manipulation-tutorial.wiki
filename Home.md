@@ -6,8 +6,9 @@ This repository contains material for several tutorials dealing with dexterous m
 ## Packages
 * hand_ik_coupling_plugin : A simplified IK solver for coupled joints written as a plugin
 * kdl_coupling_extension : A library to handle coupling in IK, used by hand_ik_coupling_plugin
-* sr_multi_description : The robot_description of an arm and hand robot
-* sr_multi_moveit_config : MoveIt! configuration for an arm and hand
+* ~sr_moveit_hand_config~ **now taken from shadow in shadow_kinetic branch**: The solution to part one creating the hand moveit config
+* ~sr_multi_description~ **now taken from shadow in shadow_kinetic branch**: The robot_description of an arm and hand robot
+* ~sr_multi_moveit_config~ **now taken from shadow in shadow_kinetic branch**: MoveIt! configuration for an arm and hand
 * resources : A folder containing meshes and grasp descriptions
 * regrasping_app : Code base for tutorial 2 part 3
 * kinematics_tools : A tool to publish interactive markers to control multi fingers planning state
@@ -48,6 +49,7 @@ Tutorial 2 requires extra packages to be compiled from source. They will be inst
   * pr2_mechanism_msgs
   * sr_common
   * sr_core
+  * sr_interface
   * ros_ethercat
   * sr_ur_arm
   * universal_robot
