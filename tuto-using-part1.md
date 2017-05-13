@@ -150,10 +150,10 @@ p.pose.position.z = 0.05
 scene.add_mesh("pen",p,resourcepath+'objects/pen.dae')
   ```
   
- 8. Test it, but first start the planning environment
+ 8. Test it, but first start the planning environment (~roslaunch shadow_ur10_moveit_config demo.launch~)
 
-  ```python
-roslaunch shadow_ur10_moveit_config demo.launch
+  ```bash
+roslaunch sr_multi_moveit_config demo.launch robot_description:=`rospack find sr_multi_description`/urdf/right_srhand_ur10_joint_limited.urdf.xacro robot_config_file:=`rospack find sr_multi_moveit_config`/config/robot_configs/right_sh_ur10.yaml
   ```
   [[media/images/tuto-using/plannig_env.png]]
   
@@ -176,21 +176,21 @@ robot = RobotCommander()
 print "Available groups: ",robot.get_group_names()
   ```
 which should display 
-  ```python
-['arm', 'armpalm', 'fingers', 'first_finger', 'hand', 'little_finger', 'middle_finger', 'ring_finger', 'thumb']
+  ```bash
+Available groups:  ['rh_fingers', 'rh_first_finger', 'rh_forearm', 'rh_little_finger', 'rh_manipulator', 'rh_middle_finger', 'rh_ring_finger', 'rh_thumb', 'rh_wrist', 'right_arm', 'right_arm_and_hand', 'right_arm_and_manipulator', 'right_arm_and_wrist', 'right_hand']
 ```
   
  2. Initialize the arm group, set the start state to current state, and select the planner and planning time
   ```python
-arm = MoveGroupCommander("arm")
+arm = MoveGroupCommander("right_arm")
 arm.set_start_state_to_current_state()
-arm.set_planner_id("RRTstarkConfigDefault") 
+arm.set_planner_id("RRTConnectConfigDefault") 
 arm.set_planning_time(5.0)
   ```
   
- 3. Set a target pose using a pre-stored pose called "gamma"
+ 3. Set a target pose using a pre-stored pose called "ra_up"
   ```python
-arm.set_named_target("gamma")
+arm.set_named_target("ra_up")
   ```
   
  4. Plan the motion to the target and try it
@@ -211,22 +211,15 @@ rospy.sleep(1)
   You should see the arm in the final target posture (the motion plan is still displayed in a loop)
   
   [[media/images/tuto-using/gamma-succeeded.png]] 
- 
- 6. Add a new target and a direct execution with the command `go`
-
-  ```
-arm.set_named_target("victory")
-arm.go()
-  ```
   
- 7. Repeat similar steps for the hand group, using another planner, with more time
+ 6. Repeat similar steps for the hand group, using another planner, with more time
   
   ```   
-hand = MoveGroupCommander("hand")
+hand = MoveGroupCommander("right_hand")
 hand.set_start_state_to_current_state()
 hand.set_planner_id("LBKPIECEkConfigDefault") 
 hand.set_planning_time(10.0)
-hand.set_named_target("victory")
+hand.set_named_target("pack")
 hand.go()
   ```
   You should see a final state like this 
