@@ -188,7 +188,7 @@ arm.set_planner_id("RRTConnectConfigDefault")
 arm.set_planning_time(5.0)
   ```
   
- 3. Set a target pose using a pre-stored pose called "ra_up"
+ 3. Set a target pose using a pre-stored pose called "ra_up" ~gamma~
   ```python
 arm.set_named_target("ra_up")
   ```
@@ -210,6 +210,7 @@ rospy.sleep(1)
   ```
   You should see the arm in the final target posture (the motion plan is still displayed in a loop)
   
+**gamma pose was removed from srdf, only ra-up remains, so picture does not match**
   [[media/images/tuto-using/gamma-succeeded.png]] 
   
  6. Repeat similar steps for the hand group, using another planner, with more time
@@ -222,8 +223,9 @@ hand.set_planning_time(10.0)
 hand.set_named_target("pack")
 hand.go()
   ```
-  You should see a final state like this 
-  
+  ~You should see a final state like this~ 
+
+**victory pose was removed from srdf, only pack remains, so picture does not match** 
   [[media/images/tuto-using/victory.png]]
 
 Victory !, you finished the first part of the second tutorial
