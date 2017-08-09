@@ -56,7 +56,7 @@ four_finger_grasp.pre_grasp_approach.direction.header.frame_id = "pen"
 four_finger_grasp.post_grasp_retreat.direction.header.frame_id = "pen"
 four_finger_grasp.post_place_retreat.direction.header.frame_id = "pen"
   ```
- 4. Remove any previous attached pen from the arm group
+ 4. Remove any previous attached pen from the arm group. **Warning** this will produce an non fatal error the first time you run the application, (because the object is not yet attached) ```[ERROR] [1502292362.272537139]: Attached body 'pen' not found```. Ignore the message.
   
   ```python
 arm.detach_object("pen")
