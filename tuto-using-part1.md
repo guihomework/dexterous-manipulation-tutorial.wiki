@@ -212,8 +212,16 @@ rospy.sleep(1)
   
 **gamma pose was removed from srdf, only ra-up remains, so picture does not match**
   [[media/images/tuto-using/gamma-succeeded.png]] 
+
+ 6. Instead of a named target, one cone also set joint values. And directly execute the plan (if valid)
+
+  ```
+arm.set_joint_value_target([0.23, -0.7, 1, 1.2, -1.3, 1.4])
+arm.go()
+rospy.sleep(1)
+  ```
   
- 6. Repeat similar steps for the hand group, using another planner, with more time
+ 7. Repeat similar steps for the hand group, using another planner, with more time
   
   ```   
 hand = MoveGroupCommander("right_hand")
