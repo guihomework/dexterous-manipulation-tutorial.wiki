@@ -146,7 +146,7 @@ scene.add_mesh("cup",p,resourcepath+'objects/cup.dae')
 
   ```python
 p.pose.position.x = 0.72
-p.pose.position.z = 0.05
+p.pose.position.z = 0.06
 scene.add_mesh("pen",p,resourcepath+'objects/pen.dae')
   ```
   
