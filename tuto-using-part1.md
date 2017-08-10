@@ -228,7 +228,7 @@ hand = MoveGroupCommander("right_hand")
 hand.set_start_state_to_current_state()
 hand.set_planner_id("LBKPIECEkConfigDefault") 
 hand.set_planning_time(10.0)
-hand.set_named_target("pack")
+hand.set_named_target("open")
 hand.go()
   ```
   ~You should see a final state like this~ 
