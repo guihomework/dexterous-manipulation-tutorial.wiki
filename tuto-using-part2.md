@@ -5,6 +5,16 @@ We suppose you have done [[tutorial 2 part 1|tuto-using-part1]] since the same a
 
 ## Part 2 : Precise grasping with a dexterous hand
 
+### Initial remarks
+  * Due to the randomness of planning, there might be time when the planning fails, even if you followed the steps properly. 
+  * Errors like this : 
+```
+   Found a contact between 'ground' (type 'Object') and 'ra_upper_arm_link' (type 'Robot link'),
+```
+are a typical problem of the planning being stuck with some bad posture (elbow down) for further steps of the motion. 
+
+  * This tutorial **does not cover the tuning of planner settings**, sometimes replanning just works, sometimes a different initial position of the "goal" in rviz helps the arm to be in a "better" posture for the current random seed. 
+
 ### Objective
   * Executing a pick and a place action
   * Using a specific `Grasp.msg`
