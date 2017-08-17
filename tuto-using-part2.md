@@ -175,4 +175,8 @@ ret = arm.place("pen",place_loc)
   
   Note, the pen is detached if place task succeeded.
 
+This is on example of result
+
+[[media/videos/dexterous_tutorial_tuto2_part2.gif]]
+
 Regrasping is done in the next [[tutorial 2 part 3|tuto-using-part3]].
